@@ -1,3 +1,20 @@
+# --- Notes ---
+#AnalysisData must be saved as 'Frame', 'Min', 'Max', 'Name'
+#Name variable must be 'Group-Batch-Coverslip-Annotation'
+#It seems like the movement of the cells produces a decrease in Max_Grey regardless of always capturing the neuron 
+#Include in project report: the code for transparency and size of the dataset analysed for signalling.
+#Data robustness = addressed through comparison of individual analysis (Laura results + mine)  
+#You cannot assume that the width of a peak in your calcium-imaging data represents the duration of an action potential
+#talk about limtiations of Ca2+ imaging for high throughput analysis and talk about how to address them - microdevice for individual stable cells, co-culuture with other cells to improve stability like the macrophages do.
+#QC = baseline drift above a certain degree
+
+# start - plan imaging with Greg and tell him my plan
+# 1 - DONE - add new healthy CS and Damaged-111126-CSC-Annotation15 back in + part 1 and 2 datasets - added to New_data but need QC'd
+# 2 - define the three threshold options using literature, _, and a stratified approach with two annotations from each group (do this part with Laura)
+# 3 - share threshold results with Greg
+# 4 - decide future plans (further analysis)
+# 5 - then just all presentation
+
 library(dplyr)
 library(ggplot2)
 
@@ -101,8 +118,8 @@ for (counter in seq_along(WaveformData)) { #per annotation
   
   for (i in seq_along(WaveformData[[counter]])) { #per waveform within each annotation
     
-    if (nrow(WaveformData[[counter]][[i]]) >= 10 &
-        nrow(WaveformData[[counter]][[i]]) <= 30) {
+    if (nrow(WaveformData[[counter]][[i]]) >= 3 &
+        nrow(WaveformData[[counter]][[i]]) <= 25) {
       
       ThresholdAPs[[length(ThresholdAPs) + 1]] <- WaveformData[[counter]][[i]]
     }
@@ -152,8 +169,8 @@ Traces <- lapply(
       )
     })
 
-length(Traces)
-Traces[1:65]#only shows 65 at a time -1-65 done, 120-184 done
+length(Traces) #n = 160 for QC, n = 184 for merged - about 34 lost
+Traces[101:150]#only shows 65 at a time -1-65 done, 120-184 done
 
 #-------------count percentage of ectopically activated cells per coverslip -------------
 Coverslip_Names <- c('iMacs-111126-CSF', 
@@ -165,7 +182,10 @@ Coverslip_Names <- c('iMacs-111126-CSF',
                     'Healthy-111126-CS1', 
                     'Damaged-221026-CS1', 
                     'Damaged-111126-CSC', 
-                    'Damaged-111126-CSB') #3_damaged, 2_healthy, 6_iMacs
+                    'Damaged-111126-CSB',
+                    'iMacs-281026-CSE-FULL',
+                    'Damaged-281026-CSC-FULL',
+                    'Healthy-301126-CS1') #4_damaged, 2_healthy, 7_iMacs
 
 Percent_SA_cells <- sapply(
   Coverslip_Names,
@@ -332,7 +352,7 @@ GreenTraces <- lapply(
       ) +
       geom_point(
         data = GreenPoints,
-        colour = "green",
+        colour = "grr4een",
         size = 0.5
       ) +
       labs(title = df$Name[1])
